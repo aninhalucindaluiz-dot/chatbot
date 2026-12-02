@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Doce Encanto | Doces artesanais</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+
+    <a class="brand" href="#inicio">
+      ♡ Doce Encanto
+      <small>DOCES ARTESANAIS DE ALTA QUALIDADE</small>
+    </a>
+
+    <nav id="navlinks">
+      <a href="#inicio">Início</a>
+      <a href="#doces">Nossos doces</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#pedidos">Encomendas</a>
+    </nav>
+
+    <button class="pill top-button" onclick="abrirChat()">
+      ☏ Fale conosco
+    </button>
+
+    <button class="menu-toggle"
+      aria-label="Abrir menu"
+      onclick="alternarMenu()">
+      ☰
+    </button>
+
+  </div>
+</header>
+
+<main>
+
+  <!-- APRESENTAÇÃO -->
+  <section class="hero" id="inicio">
+
+    <div class="hero-inner">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          DOCES FEITOS COM AMOR ♡
+        </div>
+
+        <h1>Sabor que torna tudo mais especial.</h1>
+
+        <p>
+          Encomende doces de alta qualidade, preparados
+          artesanalmente com ingredientes selecionados
+          e muito carinho.
+        </p>
+
+        <button class="pill" onclick="abrirChat()">
+          ☏ &nbsp; Fazer encomenda <span>›</span>
+        </button>
+
+      </div>
+
+      <div class="hero-art">
+
+        <img 
+            src="imagens/hero-doce.jpg"
+            alt="Doce artesanal de chocolate"
+            class="hero-img">
+            
+    </div>
+
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="features" id="sobre">
+
+    <article class="feature">
+      <div class="icon">♧</div>
+      <h3>Ingredientes selecionados</h3>
+      <p>Mais sabor e qualidade em cada mordida.</p>
+    </article>
+
+    <article class="feature">
+      <div class="icon">✿</div>
+      <h3>Produção artesanal</h3>
+      <p>Feitos um a um, com cuidado e carinho.</p>
+    </article>
+
+    <article class="feature">
+      <div class="icon">♧</div>
+      <h3>Entrega combinada</h3>
+      <p>Seus doces preparados para chegar perfeitos.</p>
+    </article>
+
+    <article class="feature">
+      <div class="icon">♡</div>
+      <h3>Feitos para celebrar</h3>
+      <p>Pequenos detalhes que viram grandes momentos.</p>
+    </article>
+
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="products" id="doces">
+
+    <div class="section-head">
+
+      <div class="eyebrow">NOSSOS DOCES</div>
+
+      <h2>Escolha o seu favorito</h2>
+
+      <p>Cada doce é uma experiência única!</p>
+
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+
+        <div><img src="brigadeiro.jpg" alt=""></div>
+
+        <div class="card-body">
+
+          <h3>Brigadeiros</h3>
+
+          <p>O clássico que nunca decepciona.</p>
+
+          <button class="text-button"
+            onclick="escolherDoce('Brigadeiros')">
+            Quero encomendar ›
+          </button>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div><img src="brownie.jpg" alt=""></div>
+
+        <div class="card-body">
+
+          <h3>Brownies</h3>
+
+          <p>Macios por dentro, com sabor intenso de chocolate.</p>
+
+          <button class="text-button"
+            onclick="escolherDoce('Brownies')">
+            Quero encomendar ›
+          </button>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div><img src="cupcake.jpg" alt=""></div>
+
+        <div class="card-body">
+
+          <h3>Cupcakes</h3>
+
+          <p>Pequenos detalhes, grandes sabores.</p>
+
+          <button class="text-button"
+            onclick="escolherDoce('Cupcakes')">
+            Quero encomendar ›
+          </button>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div><img src="alfajor.jpg" alt=""></div>
+
+        <div class="card-body">
+
+          <h3>Alfajores</h3>
+
+          <p>O equilíbrio perfeito entre recheio e delicadeza.</p>
+
+          <button class="text-button"
+            onclick="escolherDoce('Alfajores')">
+            Quero encomendar ›
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- CHAMADA PARA ENCOMENDAS -->
+  <section class="order-banner" id="pedidos">
+
+    <div class="order-inner">
+
+      <div>
+
+        <h2>Já escolheu seu doce?</h2>
+
+        <p>
+          Faça sua encomenda pelo nosso chat e conte para nós
+          como podemos deixar seu momento ainda mais doce.
+        </p>
+
+      </div>
+
+      <button class="pill light" onclick="abrirChat()">
+        ☏ &nbsp; Falar no chat &nbsp; ›
+      </button>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer>
+
+  <a class="brand" href="#inicio">
+    ♡ Doce Encanto
+    <small>DOCES ARTESANAIS DE ALTA QUALIDADE</small>
+  </a>
+
+  <p class="script">
+    Mais que doces, são momentos. ♡
+  </p>
+
+  <p>
+    Encomende e deixe seu dia mais doce!
+  </p>
+
+</footer>
+
+<!-- BOTÃO FIXO DO CHAT -->
+<button class="chat-launch"
+  onclick="abrirChat()"
+  aria-label="Abrir chatbot">
+
+  ☏ <span>Encomendar pelo chat</span>
+
+</button>
+
+<!-- JANELA DO CHATBOT -->
+<section class="chatbox"
+  id="chatbox"
+  aria-label="Chat de encomendas">
+
+  <div class="chat-head">
+
+    <strong>♡ Chat Doce Encanto</strong>
+
+    <button onclick="fecharChat()"
+      aria-label="Fechar chat">
+      ×
+    </button>
+
+  </div>
+
+  <div class="chat-messages" id="messages">
+
+    <div class="msg bot">
+      Olá! Bem-vinda(o) à Doce Encanto 🍰
+      Vou ajudar você com sua encomenda.
+      O que deseja pedir?
+    </div>
+
+  </div>
+
+  <div class="quick-options">
+
+    <button onclick="respostaRapida('Quero ver os doces')">
+      Ver os doces
+    </button>
+
+    <button onclick="respostaRapida('Quero fazer uma encomenda')">
+      Fazer encomenda
+    </button>
+
+    <button onclick="respostaRapida('Quero saber sobre entrega')">
+      Entrega
+    </button>
+
+  </div>
+
+  <form class="chat-form" id="chatForm">
+
+    <input
+      id="chatInput"
+      placeholder="Escreva sua mensagem..."
+      autocomplete="off"
+      aria-label="Sua mensagem"
+    >
+
+    <button type="submit" aria-label="Enviar mensagem">
+      ➤
+    </button>
+
+  </form>
+
+</section>
+
+</body>
+</html>

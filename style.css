@@ -1,0 +1,782 @@
+/* IMPORTAÇÃO DAS FONTES */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+/* CORES PRINCIPAIS */
+:root {
+  --pink: #f8d8d5;
+  --pink-light: #fff0ed;
+  --pink-mid: #efbcb7;
+
+  --gold: #c99a45;
+  --gold-light: #f4d78f;
+
+  --brown: #512d20;
+  --cream: #fff9f4;
+  --text: #543629;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--pink-light);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* FONTES DECORATIVAS */
+h1, h2, h3, .brand, .script {
+  font-family: 'Molenilo', 'Mufflu', 'Playfair Display', serif;
+}
+
+@font-face {
+  font-family: 'Molenilo';
+  src: local('Molenilo');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mufflu';
+  src: local('Mufflu');
+  font-display: swap;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* CABEÇALHO */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 240, 237, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #c99a4540;
+}
+
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 16px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* LOGOTIPO */
+.brand {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-style: italic;
+  color: var(--brown);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand small {
+  display: block;
+  font: 600 0.56rem 'DM Sans', sans-serif;
+  letter-spacing: 1.5px;
+  margin-top: 7px;
+}
+
+/* MENU */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 0.94rem;
+}
+
+nav a:hover,
+.text-button:hover {
+  color: #a36c25;
+}
+
+/* BOTÕES */
+.pill {
+  border: 1px solid var(--gold-light);
+  background: var(--brown);
+  color: #fff5ed;
+  padding: 13px 21px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px #c99a4520;
+  transition: 0.2s;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  background: #6a3b28;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  color: var(--brown);
+}
+
+/* SEÇÃO INICIAL */
+.hero {
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 76% 40%,
+      #f0b8ad 0,
+      transparent 36%
+    ),
+    linear-gradient(
+      115deg,
+      #f8d8d5,
+      #fff0e8 60%,
+      #eebdb1
+    );
+}
+
+.hero-inner {
+  max-width: 1180px;
+  min-height: 510px;
+  margin: auto;
+  padding: 65px 24px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+  color: var(--brown);
+  margin: 22px 0;
+}
+
+.hero p {
+  max-width: 420px;
+  line-height: 1.75;
+  font-size: 1.08rem;
+  margin-bottom: 28px;
+}
+
+/* ILUSTRAÇÃO DO DOCE */
+.hero-art {
+  min-height: 350px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.dessert-orb {
+  width: min(390px, 85vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    140deg,
+    #f7c8bd,
+    #fff1df 55%,
+    #d99c79
+  );
+
+  border: 9px solid #fff9f4bf;
+  box-shadow: 0 20px 50px #78442b24;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.cake {
+  width: 67%;
+  height: 57%;
+  border-radius: 48% 48% 30% 30%;
+
+  background: linear-gradient(
+    135deg,
+    #7c3f25,
+    #3c2018 65%,
+    #8b4a2b
+  );
+
+  box-shadow:
+    inset -18px -10px 20px #24120f55,
+    0 18px 18px #743a2d35;
+
+  position: relative;
+  transform: rotate(-7deg);
+}
+
+/* DETALHES DO CHOCOLATE */
+.cake:before {
+  content: '';
+  position: absolute;
+  inset: 8% 7%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 20% 25%,
+      #b8754a 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 52% 18%,
+      #e5a06c 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 70% 38%,
+      #d68a54 0 4px,
+      transparent 5px
+    ),
+    radial-gradient(
+      circle at 30% 60%,
+      #d68a54 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 65% 75%,
+      #e5a06c 0 3px,
+      transparent 4px
+    );
+
+  background-size: 45px 42px;
+}
+
+.cake:after {
+  content: '';
+  position: absolute;
+  bottom: -18%;
+  left: -10%;
+  width: 120%;
+  height: 32%;
+
+  border-radius: 12px 12px 40% 40%;
+
+  background: linear-gradient(
+    #f2b6b0,
+    #df8d86
+  );
+
+  border-bottom: 7px solid var(--gold);
+}
+
+/* ENFEITES */
+.sparkle {
+  position: absolute;
+  color: var(--gold);
+  font-size: 3rem;
+}
+
+.sparkle-one {
+  top: 5%;
+  left: 6%;
+}
+
+.sparkle-two {
+  right: 1%;
+  bottom: 12%;
+  font-size: 2rem;
+}
+
+/* DIFERENCIAIS */
+.features {
+  max-width: 1180px;
+  margin: auto;
+  padding: 35px 24px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+
+  text-align: center;
+}
+
+.feature {
+  padding: 16px;
+  border-right: 1px solid #e8b8ac;
+}
+
+.feature:last-child {
+  border: 0;
+}
+
+.icon {
+  font-size: 2rem;
+  color: #ad762c;
+}
+
+.feature h3 {
+  font-size: 1.1rem;
+  margin: 10px 0 7px;
+}
+
+.feature p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* SEÇÃO DOS PRODUTOS */
+.products {
+  padding: 55px 24px 70px;
+
+  background: linear-gradient(
+    180deg,
+    #f9deda,
+    #fff0eb
+  );
+}
+
+.section-head {
+  text-align: center;
+  margin: 0 auto 32px;
+}
+
+.section-head h2 {
+  font-size: clamp(2.4rem, 4vw, 3.7rem);
+  margin: 10px 0;
+  color: var(--brown);
+}
+
+.section-head p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* CARDS */
+.cards {
+  max-width: 1180px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: #fff9f4b8;
+  border: 1px solid #fff8f1;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px #78442b12;
+}
+
+/* FUNDOS DOS DOCES */
+.card-visual {
+  height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 5.2rem;
+}
+
+.brigadeiro {
+  background: linear-gradient(145deg, #e8b4a5, #f7d8c8);
+}
+
+.brownie {
+  background: linear-gradient(145deg, #c58b69, #70412c);
+}
+
+.cupcake {
+  background: linear-gradient(145deg, #f6c7d1, #f7e1c7);
+}
+
+.alfajor {
+  background: linear-gradient(145deg, #eac7a1, #fff0dc);
+}
+
+/* TEXTO DOS CARDS */
+.card-body {
+  padding: 18px 16px 20px;
+  text-align: center;
+}
+
+.card h3 {
+  font-size: 1.45rem;
+  margin: 0 0 7px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 15px;
+}
+
+.text-button {
+  border: 0;
+  background: none;
+  color: #986522;
+  font-weight: 600;
+}
+
+/* CHAMADA PARA ENCOMENDAS */
+.order-banner {
+  background: var(--brown);
+  color: #fff3e9;
+
+  border-radius: 42% 8% 0 0 / 12% 12% 0 0;
+  padding: 46px 24px;
+}
+
+.order-inner {
+  max-width: 1080px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.order-inner h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 8px;
+}
+
+.order-inner p {
+  line-height: 1.65;
+  margin: 0;
+  max-width: 440px;
+}
+
+.pill.light {
+  background: var(--pink);
+  color: var(--brown);
+  font-weight: 600;
+  padding: 16px 28px;
+}
+
+/* RODAPÉ */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  padding: 26px max(24px, calc((100% - 1080px) / 2));
+  background: #fff0eb;
+  font-size: 0.9rem;
+}
+
+footer .brand {
+  font-size: 1.7rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* BOTÃO FIXO DO CHAT */
+.chat-launch {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--brown);
+  color: white;
+
+  padding: 15px 20px;
+
+  box-shadow: 0 8px 28px #3e211c40;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* JANELA DO CHAT */
+.chatbox {
+  position: fixed;
+  right: 22px;
+  bottom: 88px;
+  z-index: 21;
+
+  width: min(360px, calc(100vw - 28px));
+  height: 460px;
+
+  background: var(--cream);
+  border: 1px solid var(--gold-light);
+  border-radius: 22px;
+
+  box-shadow: 0 18px 60px #3e211c30;
+
+  display: none;
+  overflow: hidden;
+}
+
+.chatbox.open {
+  display: flex;
+  flex-direction: column;
+}
+
+/* CABEÇALHO DO CHAT */
+.chat-head {
+  background: var(--brown);
+  color: white;
+  padding: 17px 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-head strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+}
+
+.chat-head button {
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 1.4rem;
+}
+
+/* MENSAGENS */
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  padding: 10px 12px;
+  border-radius: 14px;
+  max-width: 88%;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #f7dfd9;
+  align-self: flex-start;
+}
+
+.user {
+  background: #e8d3ad;
+  align-self: flex-end;
+}
+
+/* RESPOSTAS RÁPIDAS */
+.quick-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 14px 12px;
+}
+
+.quick-options button {
+  border: 1px solid var(--gold);
+  background: white;
+  color: var(--brown);
+  border-radius: 99px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+
+/* CAMPO DE MENSAGEM */
+.chat-form {
+  display: flex;
+  border-top: 1px solid #ead6c9;
+  padding: 10px;
+  gap: 8px;
+}
+
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+
+  border: 1px solid #e5c7bb;
+  border-radius: 99px;
+  padding: 10px 13px;
+
+  outline-color: var(--gold);
+}
+
+.chat-form button {
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+
+  background: var(--gold);
+  color: white;
+  font-size: 1.1rem;
+}
+
+/* RESPONSIVIDADE PARA TABLETS E CELULARES */
+@media (max-width: 800px) {
+
+  nav {
+    display: none;
+
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+
+    background: #fff0eb;
+    padding: 20px;
+
+    flex-direction: column;
+
+    box-shadow: 0 10px 20px #512d2012;
+  }
+
+  nav.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .top-button {
+    display: none;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding-top: 55px;
+    text-align: center;
+  }
+
+  .hero p {
+    margin: 0 auto 28px;
+  }
+
+  .hero-art {
+    min-height: 280px;
+  }
+
+  .dessert-orb {
+    width: 280px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature:nth-child(2) {
+    border-right: 0;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .order-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .order-inner p {
+    margin: auto;
+  }
+}
+
+/* AJUSTES PARA CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+  .nav {
+    padding: 14px 18px;
+  }
+
+  .brand small {
+    font-size: 0.47rem;
+    letter-spacing: 1px;
+  }
+
+  .features {
+    padding-inline: 12px;
+    gap: 5px;
+  }
+
+  .feature {
+    padding: 12px 7px;
+  }
+
+  .feature p {
+    font-size: 0.82rem;
+  }
+
+  .cards {
+    gap: 10px;
+  }
+
+  .card-visual {
+    height: 135px;
+    font-size: 4rem;
+  }
+
+  .card-body {
+    padding: 14px 10px;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+  }
+
+  .card p {
+    font-size: 0.82rem;
+  }
+
+  .chat-launch {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .chatbox {
+    right: 14px;
+    bottom: 78px;
+  }
+}
